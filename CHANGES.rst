@@ -31,6 +31,10 @@ Bugs fixed
 * #3705: LaTeX: Place figure reference anchors above images in
   topics and sidebars.
   Patch by akoroderdeniteenfeld-sudo
+* napoleon: Stop adding :confval:`napoleon_type_aliases` entries to
+  :confval:`autodoc_type_aliases`, which caused every incremental build
+  to re-read all source files.
+  Patch by Joshua James
 
 Testing
 -------

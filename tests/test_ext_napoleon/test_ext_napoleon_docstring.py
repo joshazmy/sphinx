@@ -1317,6 +1317,22 @@ Sample class with PEP 526 annotations and google docstring.
 """
         assert str(actual) == expected
 
+    def test_pep526_annotations_do_not_modify_autodoc_type_aliases(self):
+        config = Config(
+            napoleon_attr_annotations=True,
+            napoleon_type_aliases={'MyType': 'pkg.MyType'},
+        )
+        config.autodoc_type_aliases = {'Other': 'pkg.Other'}
+        GoogleDocstring(
+            cleandoc(PEP526GoogleClass.__doc__),
+            config,
+            app=None,
+            what='class',
+            obj=PEP526GoogleClass,
+        )
+        assert config.autodoc_type_aliases == {'Other': 'pkg.Other'}
+        assert config.napoleon_type_aliases == {'MyType': 'pkg.MyType'}
+
     def test_preprocess_types(self):
         docstring = """\
 Do as you please
