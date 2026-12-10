@@ -31,6 +31,10 @@ Bugs fixed
 * #3705: LaTeX: Place figure reference anchors above images in
   topics and sidebars.
   Patch by akoroderdeniteenfeld-sudo
+* napoleon: Keep every exception in a ``Raises`` entry that lists several
+  types (e.g. ``ValueError, TypeError``) when
+  :confval:`napoleon_preprocess_types` is enabled.
+  Patch by Joshua James
 
 Testing
 -------

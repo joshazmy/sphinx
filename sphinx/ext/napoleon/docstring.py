@@ -984,12 +984,12 @@ class GoogleDocstring:
         fields = self._consume_fields(parse_type=False, prefer_type=True)
         lines: list[str] = []
         for _name, _type, _desc in fields:
-            m = self._name_rgx.match(_type)
-            if m and m.group('name'):
-                _type = m.group('name')
-            elif _xref_regex.match(_type):
-                pos = _type.find('`')
-                _type = _type[pos + 1 : -1]
+            # strip the role and backticks from each cross-reference,
+            # keeping any delimiters between multiple exception types
+            _type = _xref_regex.sub(
+                lambda m: m.group().partition('`')[2][:-1],
+                _type,
+            )
             _type = ' ' + _type if _type else ''
             _desc = self._strip_empty(_desc)
             _descs = ' ' + '\n    '.join(_desc) if any(_desc) else ''

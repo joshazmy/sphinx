@@ -808,6 +808,20 @@ Example Function
             actual = GoogleDocstring(docstring)
             assert str(actual) == expected
 
+    def test_raises_multiple_types_preprocessed(self):
+        docstring = """\
+Raises:
+    ValueError, TypeError: If the input is invalid.
+    KeyError or IndexError: If the item is missing.
+"""
+        expected = """\
+:raises ValueError, TypeError: If the input is invalid.
+:raises KeyError or IndexError: If the item is missing.
+"""
+        config = Config(napoleon_preprocess_types=True)
+        actual = GoogleDocstring(docstring, config)
+        assert str(actual) == expected
+
     def test_kwargs_in_arguments(self):
         docstring = """Allows to create attributes binded to this device.
 
@@ -2142,6 +2156,26 @@ AnotherError
 Example Function
 
 :raises ~package.AnotherError: If the dimensions couldn't be parsed.
+""",
+            ),
+            ################################
+            (
+                """
+Example Function
+
+Raises
+------
+CustomError, TypeError
+    If the input is invalid.
+KeyError or IndexError
+    If the item is missing.
+
+""",
+                """
+Example Function
+
+:raises package.CustomError, TypeError: If the input is invalid.
+:raises KeyError or IndexError: If the item is missing.
 """,
             ),
             ################################
